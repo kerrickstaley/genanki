@@ -1,11 +1,20 @@
 # genanki: A Library for Generating Anki Decks
 
-`genanki` allows you to programatically generate decks in Python 3 for Anki, a popular spaced-repetition flashcard
+`genanki` allows you to programmatically generate decks in Python 3 for Anki, a popular spaced-repetition flashcard
 program. Please see below for concepts and usage.
 
 *This library and its author(s) are not affiliated/associated with the main Anki project in any way.*
 
 [![CI](https://github.com/kerrickstaley/genanki/actions/workflows/ci.yml/badge.svg)](https://github.com/kerrickstaley/genanki/actions/workflows/ci.yml)
+
+## Installation
+`genanki` requires Python 3.8 or newer and can be installed from [PyPI](https://pypi.org/project/genanki/):
+
+```bash
+pip install genanki
+```
+
+Then import it in your code with `import genanki`.
 
 ## Notes
 The basic unit in Anki is the `Note`, which contains a fact to memorize. `Note`s correspond to one or more `Card`s.
