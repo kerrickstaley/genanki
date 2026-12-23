@@ -35,6 +35,23 @@ def test_ok():
     my_note.write_to_db(mock.MagicMock(), mock.MagicMock(), mock.MagicMock(), itertools.count(int(time.time() * 1000)))
 
 
+@pytest.mark.parametrize('sort_field', [0, ''])
+def test_falsy_sort_field_is_written_to_db(sort_field):
+  model = genanki.Model(
+    1376484377, 'Simple Model',
+    fields=[{'name': 'Question'}, {'name': 'Answer'}],
+    templates=[{'name': 'Card 1', 'qfmt': '{{Question}}', 'afmt': '{{Answer}}'}],
+    sort_field_index=1)
+  note = genanki.Note(model=model, fields=['Question', 'Answer'], sort_field=sort_field)
+  cursor = mock.Mock()
+
+  note.write_to_db(cursor, 1, 1, itertools.count())
+
+  assert cursor.execute.call_args_list[0][0][1][7] == sort_field
+  note.sort_field = None
+  assert note.sort_field == 'Answer'
+
+
 class TestTags:
   def test_init(self):
     n = genanki.Note(tags=['foo', 'bar', 'baz'])

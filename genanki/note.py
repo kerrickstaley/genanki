@@ -64,7 +64,9 @@ class Note:
 
   @property
   def sort_field(self):
-    return self._sort_field or self.fields[self.model.sort_field_index]
+    if self._sort_field is None:
+      return self.fields[self.model.sort_field_index]
+    return self._sort_field
 
   @sort_field.setter
   def sort_field(self, val):
